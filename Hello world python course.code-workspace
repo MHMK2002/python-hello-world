@@ -1,0 +1,37 @@
+{
+	"folders": [
+		{
+			"path": "."
+		}
+	],
+	"settings": {
+		"python.languageServer": "Pylance",
+		"python.analysis.typeCheckingMode": "standard",
+		"python.analysis.autoSearchPaths": true,
+		"python.analysis.autoImportCompletions": true,
+		"[python]": {
+			"editor.defaultFormatter": "ms-python.black-formatter",
+			"editor.formatOnSave": true,
+			"editor.codeActionsOnSave": {
+				"source.organizeImports": "always",
+				"source.fixAll": "always",
+			}
+		},
+		"black-formatter.args": [
+			"--line-length",
+			"120", // Set the maximum line length to 120 characters
+			"--skip-string-normalization" // Skip string normalization
+		],
+		//================================================================
+		"python.testing.unittestEnabled": false,
+		"python.testing.pytestEnabled": true,
+		"editor.rulers": [
+			120
+		],
+		"workbench.iconTheme": "material-icon-theme",
+		"git.openRepositoryInParentFolders": "always",
+		"files.autoSave": "afterDelay",
+		"github.copilot.nextEditSuggestions.enabled": true,
+		"python.defaultInterpreterPath": "/opt/homebrew/bin/python3",
+	}
+}
