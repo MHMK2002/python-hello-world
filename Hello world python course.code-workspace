@@ -33,5 +33,6 @@
 		"files.autoSave": "afterDelay",
 		"github.copilot.nextEditSuggestions.enabled": true,
 		"python.defaultInterpreterPath": "/opt/homebrew/bin/python3",
+		"chat.extensionUnification.enabled": true,
 	}
 }
