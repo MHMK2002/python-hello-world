@@ -1,42 +1,30 @@
+import secrets
 from dataclasses import dataclass, field
+
+NEXT_ID: int = 0
+
+
+def gen_id():
+    global NEXT_ID
+    NEXT_ID += 1
+    return NEXT_ID
 
 
 @dataclass(
     order=True,
     repr=True,
+    frozen=True,
     # kw_only=True,
-    # frozen=True,
+    slots=True,
 )
 class User:
-    id: int  # TODO: Try to automatic
     first_name: str
     last_name: str
     age: int
-    is_admin: bool = False
-    favorites: list = field(default_factory=list)
+    id: int = field(init=False, default_factory=gen_id, compare=False)
+    token: str = field(init=False, default_factory=lambda: secrets.token_hex(16), compare=False, repr=False)
 
 
-u1 = User(id=1, first_name='john', last_name='doe', age=43)
-# u1.age = 21 dataclasses.FrozenInstanceError: cannot assign to field 'age'
-u1.favorites.append('Apple')
+u1 = User(first_name='john', last_name='doe', age=43)
+setattr(u1, 'password', 123123)
 print(u1)
-
-u2 = User(1, 'john', 'doe', 43)
-# print(u1 == u2)
-
-# print(u2 > u1)
-
-
-print('-' * 50 + '\n' * 2)
-
-
-def append_and_return(a=[], value=None):
-    a.append(value)
-    return a
-
-
-l1 = append_and_return(value=5)
-print(l1)
-
-l2 = append_and_return(value=8)
-print(l2, l1)
